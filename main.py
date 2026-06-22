@@ -26,6 +26,24 @@ app = FastAPI(
     version="0.1.0",
 )
 
+
+@app.get("/", include_in_schema=False)
+def root():
+    """Health check / discovery endpoint."""
+    return {
+        "service": "workflow-execution-service",
+        "version": "0.1.0",
+        "status": "ok",
+        "docs": "/docs",
+        "endpoints": [
+            "POST   /workflows",
+            "GET    /workflows/{workflowId}",
+            "POST   /workflows/{workflowId}/executions",
+            "GET    /executions/{executionId}",
+            "GET    /workflows/{workflowId}/executions",
+        ],
+    }
+
 # Module-level singletons — acceptable for a single-process service.
 # For multi-process deployments, replace with a shared durable store.
 _store = InMemoryStore()
